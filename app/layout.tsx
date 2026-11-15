@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Sans_JP } from "next/font/google";
+import { Geist, Noto_Sans_JP, Russo_One } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
 const GA_ID = "G-WKSEDW04H1";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+
+// 数字書体（正本：デザイン素材/数字書体/数字書体.html）。連番の装飾数字（text.num）と英字見出し（text.en）専用。
+const russoOne = Russo_One({ subsets: ["latin"], weight: "400", variable: "--font-russo" });
 
 // 日本語書体。Geistはラテン文字のみのため、指定しないと日本語がOS既定
 // （Mac=ヒラギノ / Win=游ゴシック）にフォールバックし、環境ごとに別物になる。
@@ -62,8 +65,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${geist.variable} ${notoSansJP.variable}`}>
+    <html lang="ja" className={`${geist.variable} ${notoSansJP.variable} ${russoOne.variable}`}>
       <body className="bg-black text-white antialiased">
+        {/* 英字書体（Russo One）を細らせるフィルター。text.en / text.enSmall / text.navEn / text.navSheetEn が参照する */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <filter id="cs-thin-xs"><feMorphology operator="erode" radius="0.3" /></filter>
+          <filter id="cs-thin-sm"><feMorphology operator="erode" radius="0.6" /></filter>
+          <filter id="cs-thin-lg"><feMorphology operator="erode" radius="1" /></filter>
+        </svg>
         {GA_ID && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

@@ -73,7 +73,12 @@ export default function NavBar() {
                 onClick={toTopIfSame(href)}
                 className={active ? text.navActive : text.navInactive}
               >
-                <span className={active ? "border-b border-white pb-1" : undefined}>
+                <span
+                  className={[
+                    active ? "border-b border-white pb-1" : "",
+                    /^[A-Za-z ]+$/.test(label) ? text.navEn : "",
+                  ].join(" ")}
+                >
                   {label}
                 </span>
               </Link>
@@ -134,7 +139,12 @@ export default function NavBar() {
                   open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
                 }`}
               >
-                <span className={active ? "border-b border-white pb-1" : undefined}>
+                <span
+                  className={[
+                    active ? "border-b border-white pb-1" : "",
+                    /^[A-Za-z ]+$/.test(label) ? text.navSheetEn : "",
+                  ].join(" ")}
+                >
                   {label}
                 </span>
               </Link>

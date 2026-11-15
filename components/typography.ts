@@ -30,8 +30,20 @@ export const text = {
   /** フッターのコピーライト専用（本文には使わない） */
   small: "text-sm font-light leading-relaxed text-[color:var(--fg-subtle)]",
 
-  /** 連番の装飾数字（01 / 02 / 03） */
-  num: "text-4xl font-semibold leading-none tabular-nums text-[color:var(--fg-faint)]",
+  /** 連番の装飾数字（1 / 2 / 3）。数字書体＝Russo One・11°前傾（正本：デザイン素材/数字書体/数字書体.html） */
+  num: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] text-4xl leading-none tabular-nums text-[color:var(--fg-faint)]",
+
+  /** 英字見出しの書体（h2 等に重ねて使う）。数字書体と同じ Russo One・11°前傾を少し細らせたもの（2026-11-15 社長指示：Mission / Value / CS Times） */
+  en: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] font-normal [filter:url(#cs-thin-sm)] sm:[filter:url(#cs-thin-lg)]",
+
+  /** フッターのコピーライト等、小さい英字。英字書体を小さい文字向けに軽く細らせたもの（2026-11-15 社長指示） */
+  enSmall: "inline-block whitespace-nowrap text-[13px] sm:text-sm -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-xs)]",
+
+  /** PCナビの英字（HOME / CS Times）。英字書体を傾けずに、軽く細らせたもの（2026-11-15 社長指示で前傾なしを試行） */
+  navEn: "inline-block font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-xs)]",
+
+  /** モバイルメニューの英字（HOME / CS Times）。英字書体を傾けずに、和文の太字と同じ線の太さまで細らせる（細らせは app/layout.tsx のフィルター）（2026-11-15 社長指示） */
+  navSheetEn: "inline-block font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-sm)]",
 
   /** CTAボタンのラベル */
   cta: "text-base font-semibold",
@@ -40,14 +52,14 @@ export const text = {
   ctaSmall: "text-sm font-semibold",
 
   /** グローバルナビ：現在いるページ */
-  navActive: "text-sm text-white transition-colors",
+  navActive: "text-sm font-bold text-white transition-colors",
 
   /** グローバルナビ：それ以外 */
-  navInactive: "text-sm text-white/50 hover:text-white/85 transition-colors",
+  navInactive: "text-sm font-bold text-white/50 hover:text-white/85 transition-colors",
 
   /** モバイルのポップアップメニュー：現在いるページ */
-  navSheetActive: "text-2xl font-light tracking-tight text-white",
+  navSheetActive: "text-2xl font-bold tracking-tight text-white",
 
   /** モバイルのポップアップメニュー：それ以外 */
-  navSheetInactive: "text-2xl font-light tracking-tight text-white/50",
+  navSheetInactive: "text-2xl font-bold tracking-tight text-white/50",
 } as const;

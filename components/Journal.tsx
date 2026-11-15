@@ -11,7 +11,7 @@ export default function Journal() {
   return (
     <section id="journal" className="py-40 px-6">
       <div className="max-w-5xl mx-auto">
-        <h2 className={`${text.h2} mb-16`}>CS Times</h2>
+        <h2 className={`${text.h2} ${text.en} mb-16`}>CS Times</h2>
 
         <div>
           {entries.map((e) => (

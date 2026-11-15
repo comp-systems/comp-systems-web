@@ -25,7 +25,7 @@ export default function Values() {
   return (
     <section id="values" className="relative pt-8 pb-16 px-6">
       <div className="max-w-5xl mx-auto">
-        <h2 className={`${text.h2} mb-8`}>Value</h2>
+        <h2 className={`${text.h2} ${text.en} mb-8`}>Value</h2>
         <div className="grid sm:grid-cols-2 gap-x-16 gap-y-10">
           {values.map((v, i) => (
             <div

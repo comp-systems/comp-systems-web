@@ -19,7 +19,7 @@ export default function JournalPage() {
       <NavBar />
       <div className="pt-40 pb-40 px-6">
         <div className="max-w-5xl mx-auto">
-          <h1 className={`${text.h2} mb-16`}>CS Times</h1>
+          <h1 className={`${text.h2} ${text.en} mb-16`}>CS Times</h1>
           {entries.length === 0 ? (
             <p className={text.body}>記事はまだありません。</p>
           ) : (
