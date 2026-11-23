@@ -55,40 +55,22 @@ function onFormSubmit(e) {
   const to = answers[Q.email];
   if (!to) return;
 
-  GmailApp.sendEmail(to, SUBJECT, buildBody(answers), sendOptions());
+  // 宛先がメールアドレスの形でなければ送らない
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return;
+
+  GmailApp.sendEmail(to, SUBJECT, buildBody(), sendOptions());
 }
 
-function buildBody(a) {
-  // HPは「山田 太郎（ヤマダ タロウ）」で送ってくるので、宛名はフリガナを外す
-  const name = (a[Q.name] || "").replace(/（.*）$/, "").trim();
-
-  // 任意項目は空なら行ごと出さない
-  const rows = [
-    [Q.name, a[Q.name]],
-    [Q.company, a[Q.company]],
-    [Q.title, a[Q.title]],
-    [Q.email, a[Q.email]],
-    [Q.tel, a[Q.tel]],
-    [Q.status, a[Q.status]],
-    [Q.method, a[Q.method]],
-  ]
-    .filter(([, v]) => v)
-    .map(([k, v]) => `■ ${k}：${v}`);
-  if (a[Q.concern]) rows.push(`■ ${Q.concern}：\n${a[Q.concern]}`);
-
+// 本文は固定。入力内容（名前・会社名・お困りごと等）は一切入れない。
+// 入力をそのまま返すと、他人のアドレスと任意の文章を入れて送信されたとき、
+// 当社のドメイン（info@）から迷惑メールを送らされるため（2026-11-19 変更）。
+function buildBody() {
   return [
-    a[Q.company],
-    `${name} 様`,
-    "",
     "この度は、Comp Systems株式会社へお問い合わせいただき、",
     "誠にありがとうございます。",
     "",
-    "以下の内容でお問い合わせを受け付けいたしました。",
+    "お問い合わせを受け付けいたしました。",
     "内容を確認のうえ、2営業日以内に担当よりご連絡いたします。",
-    "",
-    "────────────────────",
-    ...rows,
-    "────────────────────",
     "",
     "※本メールは自動送信でお送りしています。",
     "　ご不明点やお急ぎの場合は、本メールへのご返信またはお電話でお問い合わせください。",
