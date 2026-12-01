@@ -76,7 +76,7 @@ export default function NavBar() {
                 <span
                   className={[
                     active ? "border-b border-white pb-1" : "",
-                    /^[A-Za-z ]+$/.test(label) ? text.navEn : "",
+                    label === "CS Times" ? text.navEn : "",
                   ].join(" ")}
                 >
                   {label}
@@ -142,7 +142,7 @@ export default function NavBar() {
                 <span
                   className={[
                     active ? "border-b border-white pb-1" : "",
-                    /^[A-Za-z ]+$/.test(label) ? text.navSheetEn : "",
+                    label === "CS Times" ? text.navSheetEn : "",
                   ].join(" ")}
                 >
                   {label}

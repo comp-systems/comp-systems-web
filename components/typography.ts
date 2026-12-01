@@ -39,11 +39,11 @@ export const text = {
   /** フッターのコピーライト等、小さい英字。英字書体を小さい文字向けに軽く細らせたもの（2026-11-15 社長指示） */
   enSmall: "inline-block whitespace-nowrap text-[13px] sm:text-sm -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-xs)]",
 
-  /** PCナビの英字（HOME / CS Times）。英字書体を傾けずに、軽く細らせたもの（2026-11-15 社長指示で前傾なしを試行） */
-  navEn: "inline-block font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-xs)]",
+  /** PCナビのCS Times。英字見出しに合わせて11°前傾し、軽く細らせる。 */
+  navEn: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-xs)]",
 
-  /** モバイルメニューの英字（HOME / CS Times）。英字書体を傾けずに、和文の太字と同じ線の太さまで細らせる（細らせは app/layout.tsx のフィルター）（2026-11-15 社長指示） */
-  navSheetEn: "inline-block font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-sm)]",
+  /** モバイルメニューのCS Times。11°前傾し、和文の太字と同じ線の太さまで細らせる（app/layout.tsx のフィルター）。 */
+  navSheetEn: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-sm)]",
 
   /** CTAボタンのラベル */
   cta: "text-base font-semibold",
