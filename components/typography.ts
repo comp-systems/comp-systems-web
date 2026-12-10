@@ -15,6 +15,8 @@
 // 黒地／白地の切り替えは .on-light を付けたブロック単位で効く。
 
 export const text = {
+  /** CS Timesの共通ロゴ書体。線を細らせず、11°前傾で表示する。 */
+  csTimes: "inline-block whitespace-nowrap -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-tight",
   /** ヒーロー見出し（1ページに1つ）。72px → 51.2px（面積で約1/2） */
   h1: "text-[1.6rem] sm:text-[3.2rem] font-semibold tracking-tight leading-[1.15] text-[color:var(--fg)]",
 

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Lockup } from "./Logo";
 import { text } from "./typography";
+import CSTimes from "./CSTimes";
 
 // 現在地は「白 ＋ 下線」、それ以外は薄いグレーで示す。
 const links = [
@@ -76,10 +77,9 @@ export default function NavBar() {
                 <span
                   className={[
                     active ? "border-b border-white pb-1" : "",
-                    label === "CS Times" ? text.navEn : "",
                   ].join(" ")}
                 >
-                  {label}
+                  {label === "CS Times" ? <CSTimes /> : label}
                 </span>
               </Link>
             );
@@ -142,10 +142,9 @@ export default function NavBar() {
                 <span
                   className={[
                     active ? "border-b border-white pb-1" : "",
-                    label === "CS Times" ? text.navSheetEn : "",
                   ].join(" ")}
                 >
-                  {label}
+                  {label === "CS Times" ? <CSTimes /> : label}
                 </span>
               </Link>
             );

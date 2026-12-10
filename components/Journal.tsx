@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getEntries, formatDate } from "@/lib/journal";
 import { text } from "./typography";
+import CSTimes from "./CSTimes";
 
 // お知らせと記事を分けず、日付順のひとつのリストにする。
 // 種類はタグで示す（お知らせ / 現場 / 考察）。
@@ -11,7 +12,7 @@ export default function Journal() {
   return (
     <section id="journal" className="py-40 px-6">
       <div className="max-w-5xl mx-auto">
-        <h2 className={`${text.h2} ${text.en} mb-16`}>CS Times</h2>
+        <h2 className={`${text.h2} mb-16`}><CSTimes /></h2>
 
         <div>
           {entries.map((e) => (
