@@ -16,7 +16,7 @@
 
 export const text = {
   /** CS Timesの共通ロゴ書体。線を細らせず、11°前傾で表示する。 */
-  csTimes: "inline-block whitespace-nowrap -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-tight",
+  csTimes: "inline-block whitespace-nowrap -skew-x-11 font-[family-name:var(--font-cs-racing)] font-normal tracking-tight",
   /** ヒーロー見出し（1ページに1つ）。72px → 51.2px（面積で約1/2） */
   h1: "text-[1.6rem] sm:text-[3.2rem] font-semibold tracking-tight leading-[1.15] text-[color:var(--fg)]",
 
@@ -32,20 +32,11 @@ export const text = {
   /** フッターのコピーライト専用（本文には使わない） */
   small: "text-sm font-light leading-relaxed text-[color:var(--fg-subtle)]",
 
-  /** 連番の装飾数字（1 / 2 / 3）。数字書体＝Russo One・11°前傾（正本：デザイン素材/数字書体/数字書体.html） */
-  num: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] text-4xl leading-none tabular-nums text-[color:var(--fg-faint)]",
+  /** 連番の装飾数字（1 / 2 / 3）。書体は自社書体のCS Racing（正本：デザイン素材/数字書体/数字書体.html） */
+  num: "inline-block font-[family-name:var(--font-cs-racing)] text-4xl leading-none text-[color:var(--fg-faint)]",
 
-  /** 英字見出しの書体（h2 等に重ねて使う）。数字書体と同じ Russo One・11°前傾を少し細らせたもの（2026-11-15 社長指示：Mission / Value / CS Times） */
-  en: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] font-normal [filter:url(#cs-thin-sm)] sm:[filter:url(#cs-thin-lg)]",
-
-  /** フッターのコピーライト等、小さい英字。英字書体を小さい文字向けに軽く細らせたもの（2026-11-15 社長指示） */
-  enSmall: "inline-block whitespace-nowrap text-[13px] sm:text-sm -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-xs)]",
-
-  /** PCナビのCS Times。英字見出しに合わせて11°前傾し、軽く細らせる。 */
-  navEn: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-xs)]",
-
-  /** モバイルメニューのCS Times。11°前傾し、和文の太字と同じ線の太さまで細らせる（app/layout.tsx のフィルター）。 */
-  navSheetEn: "inline-block -skew-x-11 font-[family-name:var(--font-russo)] font-normal tracking-normal [filter:url(#cs-thin-sm)]",
+  /** 英字見出しの書体（h2 に重ねて使う：Mission / Value）。前傾と字間は書体に含まれる */
+  en: "font-[family-name:var(--font-cs-racing)] font-normal! tracking-normal!",
 
   /** CTAボタンのラベル */
   cta: "text-base font-semibold",

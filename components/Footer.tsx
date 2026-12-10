@@ -8,9 +8,7 @@ export default function Footer() {
       <div className="max-w-5xl mx-auto flex flex-col items-center gap-4 sm:grid sm:grid-cols-3">
         <SymbolMark className="h-8 w-auto text-[color:var(--fg)] opacity-60 sm:justify-self-start" />
         <p className={`${text.small} text-center sm:justify-self-center`}>
-          <span className={text.enSmall}>
-            © {new Date().getFullYear()} Comp Systems Inc. All rights reserved.
-          </span>
+          © {new Date().getFullYear()} Comp Systems Inc. All rights reserved.
         </p>
         <div className="hidden sm:block" />
       </div>
